@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7ef">
+  <title>漫游中国 · 国内旅行路线规划</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="shell nav">
+    <a class="brand" href="#" aria-label="漫游中国首页"><span class="brand-mark" aria-hidden="true">✦</span>漫游中国</a>
+    <nav aria-label="主导航"><a href="#planner" class="nav-active">规划行程</a><a href="#seasons">四季灵感</a><a href="#trip">我的路线</a></nav>
+  </div>
+</header>
+<main class="shell">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="hero-kicker"><span></span> 国内旅行路线规划</p>
+      <h1 id="hero-title">下一站，<br>去<span>漫游</span>吧！</h1>
+      <p class="hero-desc">选一片想看的风景，留几天给自己。<br>从你所在的城市出发，串起一路好风景。</p>
+      <a class="hero-action" href="#planner">开始规划 <span aria-hidden="true">↘</span></a>
+    </div>
+    <canvas id="landscape" class="hero-art" width="1500" height="760" aria-hidden="true"></canvas>
+  </section>
+
+  <div class="workbench">
+    <section id="planner" class="box planner" aria-labelledby="planner-title">
+      <div class="section-header">
+        <div class="heading-icon" aria-hidden="true">✎</div>
+        <div><h2 id="planner-title">定制我的行程</h2><p>选好目的地和时间，路线交给我们。</p></div>
+      </div>
+      <form id="plan-form">
+        <div class="segmented" role="group" aria-label="规划方式">
+          <button type="button" data-mode="recommend" aria-pressed="true"><span aria-hidden="true">✦</span> 按偏好推荐</button>
+          <button type="button" data-mode="cities" aria-pressed="false"><span aria-hidden="true">◎</span> 已有目的地</button>
+        </div>
+        <div id="recommend-panel">
+          <fieldset><legend>想看什么风景？</legend>
+            <div class="options categories">
+              <button type="button" class="category" data-category="nature" aria-pressed="true"><span aria-hidden="true">🏔️</span><strong>自然风光</strong></button>
+              <button type="button" class="category" data-category="culture" aria-pressed="false"><span aria-hidden="true">🏯</span><strong>人文历史</strong></button>
+              <button type="button" class="category" data-category="season" aria-pressed="false"><span aria-hidden="true">🌤️</span><strong>四季推荐</strong></button>
+            </div>
+            <div class="options themes" id="themes" role="group" aria-label="偏好主题"></div>
+          </fieldset>
+          <fieldset class="choice-line"><legend>想去哪个区域？</legend>
+            <div class="options" role="group" aria-label="南北偏好">
+              <button type="button" class="chip" data-region="" aria-pressed="true">不限</button>
+              <button type="button" class="chip" data-region="南" aria-pressed="false">南方</button>
+              <button type="button" class="chip" data-region="北" aria-pressed="false">北方</button>
+            </div>
+          </fieldset>
+          <fieldset class="choice-line" id="winter-panel" hidden><legend>冬天想怎么玩？</legend>
+            <div class="options" role="group" aria-label="冬季偏好">
+              <button type="button" class="chip" data-winter="" aria-pressed="true">都可以</button>
+              <button type="button" class="chip" data-winter="暖" aria-pressed="false">☀️ 去暖和的地方</button>
+              <button type="button" class="chip" data-winter="雪" aria-pressed="false">❄️ 想去玩雪</button>
+            </div>
+          </fieldset>
+        </div>
+        <div id="manual-panel" hidden>
+          <label for="destination">添加想去的城市 <span class="muted">（最多 6 个）</span></label>
+          <div class="add-destination"><input id="destination" list="destination-list" placeholder="输入城市名，例如成都" autocomplete="off"><button type="button" id="add-city" class="secondary">＋ 添加</button></div>
+          <datalist id="destination-list"></datalist>
+          <div class="options selected-cities" id="selected-cities" aria-label="已选城市"></div>
+          <div class="options popular-cities" id="popular-cities" aria-label="热门目的地"></div>
+        </div>
+        <div class="field-grid">
+          <div><label for="month">出发月份</label><select id="month"></select></div>
+          <div><label for="days">旅行天数</label><select id="days"></select></div>
+          <div><label for="count">游玩城市</label><select id="count"></select></div>
+          <div class="origin-field"><label for="origin">从哪里出发？</label><input id="origin" list="origin-list" placeholder="输入出发城市，例如上海" autocomplete="off" required><datalist id="origin-list"></datalist>
+            <div class="options quick" role="group" aria-label="常用出发城市">
+              <button type="button" data-origin="北京">北京</button><button type="button" data-origin="上海">上海</button><button type="button" data-origin="广州">广州</button><button type="button" data-origin="成都">成都</button>
+            </div>
+          </div>
+        </div>
+        <p class="form-message" id="form-message" role="status" hidden></p>
+        <button class="generate" type="submit"><span aria-hidden="true">✦</span> 生成我的路线 <span class="go-arrow" aria-hidden="true">→</span></button>
+      </form>
+    </section>
+
+    <aside id="seasons" class="side" aria-labelledby="seasons-title">
+      <div class="box season-box">
+        <div class="section-header"><div class="heading-icon sun" aria-hidden="true">☼</div><div><h2 id="seasons-title">四季旅行灵感</h2><p>选一个季节，看看适合去哪儿。</p></div></div>
+        <div id="season-list" class="season-list"></div>
+        <p class="season-note" id="season-note"></p>
+      </div>
+      <div class="example">
+        <div class="example-icon" aria-hidden="true">✉</div>
+        <div><strong>试试一条江南路线</strong><p>上海出发，5 天走过苏州、杭州和绍兴。</p><button type="button" id="demo">打开示例 <span aria-hidden="true">→</span></button></div>
+      </div>
+    </aside>
+  </div>
+
+  <section id="trip" class="box trip" aria-labelledby="trip-title">
+    <div class="section-header trip-heading">
+      <div class="heading-icon" aria-hidden="true">⚑</div>
+      <div><h2 id="trip-title">我的旅行路线</h2><p id="trip-subtitle">生成后，可在这里查看景点、美食和打卡进度。</p></div>
+      <button hidden id="edit-trip" class="secondary" type="button">调整行程 ↑</button>
+    </div>
+    <div class="trip-empty" id="trip-empty"><span aria-hidden="true">🗺️</span><div>路线还没生成</div><a href="#planner">填写行程或试试江南示例 →</a></div>
+    <div id="trip-content" hidden>
+      <div class="trip-toolbar">
+        <div id="trip-tags" class="options"></div>
+        <div class="avatar-picker" role="group" aria-label="选择旅行小人">
+          <span>旅行小人</span><button type="button" data-avatar="girl" aria-label="女孩" aria-pressed="true">👧</button><button type="button" data-avatar="boy" aria-label="男孩" aria-pressed="false">👦</button>
+        </div>
+      </div>
+      <div class="route-map" id="route-map">
+        <div class="map-caption"><span>✦ 行程地图</span><span id="check-count"></span></div>
+        <div class="map-scroll" id="map-scroll"><div class="map-track" id="map-track"></div></div>
+        <p id="map-status" class="map-status" role="status"></p>
+      </div>
+      <p class="route-note">交通方式按城市位置和交通条件估算，可能需要换乘。请在购票前核对实际班次。</p>
+      <p class="route-note" id="trip-advice" hidden></p>
+      <div id="stop-list" class="stop-list"></div>
+      <div id="completion" class="completion" hidden>🎉 全部打卡完成！这趟旅行收进回忆啦。</div>
+    </div>
+  </section>
+  <footer><span class="footer-brand">✦ 漫游中国</span><span>国内旅行路线规划</span></footer>
+</main>
+
+<dialog id="city-dialog" aria-labelledby="dialog-title">
+  <div id="dialog-content"></div>
+</dialog>
+<script src="./data.js"></script>
+<script src="./landscape.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
+
